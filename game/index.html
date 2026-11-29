@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131C26">
+  <meta name="description" content="Fallworks is an offline physics workshop. Build with crates, planks and balls, then find a spectacular way to bring it all down.">
+  <title>FALLWORKS — Physics Sandbox Workshop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Fallworks physics sandbox workshop">
+        <svg class="brand-mark" width="30" height="32" viewBox="0 0 30 32" fill="none" aria-hidden="true" focusable="false">
+          <path d="M3 5h24v7H11v5h13v7H11v6H3V5Z" fill="currentColor"/>
+          <path d="M19 27h8M23 23v8" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <div class="brand-copy">
+          <span class="wordmark">FALLWORKS</span>
+          <span class="tagline">physics sandbox workshop</span>
+        </div>
+      </div>
+
+      <nav class="scene-presets" aria-label="Scene presets">
+        <button class="scene-btn" type="button" data-scene="tower" aria-pressed="true" title="Load the Crate Tower scene">
+          <span class="scene-index" aria-hidden="true">01</span><span>Crate Tower</span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="bridge" aria-pressed="false" title="Load the Plank Bridge scene">
+          <span class="scene-index" aria-hidden="true">02</span><span>Plank Bridge</span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="pyramid" aria-pressed="false" title="Load the Pyramid scene">
+          <span class="scene-index" aria-hidden="true">03</span><span>Pyramid</span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="dominoes" aria-pressed="false" title="Load the Domino Run scene">
+          <span class="scene-index" aria-hidden="true">04</span><span>Domino Run</span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="ramp" aria-pressed="false" title="Load the Cart Ramp scene">
+          <span class="scene-index" aria-hidden="true">05</span><span>Cart Ramp</span>
+        </button>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="readout" aria-label="Workshop statistics">
+          <span id="score" role="status" aria-live="polite" aria-atomic="true">Demolition 0</span>
+          <span id="bodies">0 bodies</span>
+        </div>
+        <span class="status-divider" aria-hidden="true"></span>
+        <button id="btn-pause" class="header-btn" type="button" aria-pressed="false" aria-keyshortcuts="Space" title="Pause or resume the simulation (Space)">
+          <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+          <span>Pause</span>
+        </button>
+        <button id="btn-clear" class="header-btn" type="button" title="Remove all bodies from the workshop">
+          <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Clear all</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="tools" aria-label="Workshop tools and world controls">
+        <div class="tool-group" role="group" aria-labelledby="tools-label">
+          <h2 id="tools-label" class="group-label">Tools</h2>
+          <button class="tool-btn" type="button" data-tool="select" aria-pressed="true" aria-keyshortcuts="V" title="Move / drag (V)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m5 3 14 9-7 1-3 7L5 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 13 6 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="tool-label">Move / drag</span>
+            <kbd>V</kbd>
+          </button>
+          <button class="tool-btn" type="button" data-tool="box" aria-pressed="false" aria-keyshortcuts="C" title="Place a crate (C)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="1" stroke="currentColor" stroke-width="1.7"/><path d="m5 5 14 14M19 5 5 19M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.3"/></svg>
+            <span class="tool-label">Crate</span>
+            <kbd>C</kbd>
+          </button>
+          <button class="tool-btn" type="button" data-tool="plank" aria-pressed="false" aria-keyshortcuts="P" title="Drag to size a plank (P)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 15 15-9 3 5-15 9-3-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m7 14 2 3M15 9l2 3M4 6h5M6.5 3.5v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span class="tool-label">Plank</span>
+            <kbd>P</kbd>
+          </button>
+          <button class="tool-btn" type="button" data-tool="ball" aria-pressed="false" aria-keyshortcuts="O" title="Place a ball (O)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M8 11a4 4 0 0 1 4-4M15 17h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="tool-label">Ball</span>
+            <kbd>O</kbd>
+          </button>
+          <button class="tool-btn" type="button" data-tool="bomb" aria-pressed="false" aria-keyshortcuts="B" title="Place a bomb (B)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="10" cy="14" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m13 8 2-3 3 1 1-3M19 9l2 1M16 2l-1-1M21 5l2-1M7 12a3 3 0 0 1 2-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tool-label">Bomb</span>
+            <kbd>B</kbd>
+          </button>
+          <button class="tool-btn" type="button" data-tool="eraser" aria-pressed="false" aria-keyshortcuts="E" title="Remove a body (E)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m14 4 7 7-9 9H7l-5-5L14 4ZM7 10l9 9M12 20h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tool-label">Remove</span>
+            <kbd>E</kbd>
+          </button>
+        </div>
+
+        <div class="tool-group" role="group" aria-labelledby="world-label">
+          <h2 id="world-label" class="group-label">World</h2>
+          <button class="grav-btn" type="button" data-grav="normal" aria-pressed="true" title="Normal gravity; G cycles gravity">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3v13m-5-5 5 5 5-5M4 21h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tool-label">Normal</span>
+            <kbd>G</kbd>
+          </button>
+          <button class="grav-btn" type="button" data-grav="low" aria-pressed="false" title="Low, moon-like gravity; G cycles gravity">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 3v4M15 5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span class="tool-label">Moon</span>
+            <kbd>G</kbd>
+          </button>
+          <button class="grav-btn" type="button" data-grav="zero" aria-pressed="false" title="Zero gravity; G cycles gravity">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span class="tool-label">Zero-G</span>
+            <kbd>G</kbd>
+          </button>
+          <button class="grav-btn" type="button" data-grav="flip" aria-pressed="false" title="Reverse gravity; G cycles gravity">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 21V8m-5 5 5-5 5 5M4 3h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tool-label">Reverse</span>
+            <kbd>G</kbd>
+          </button>
+        </div>
+
+        <div class="tool-group" role="group" aria-labelledby="power-label">
+          <h2 id="power-label" class="group-label">Power</h2>
+          <button id="btn-wreck" class="power-btn" type="button" aria-keyshortcuts="W" title="Release wrecking ball (W)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 3h16M11 3l4 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16.5" cy="17" r="4.5" stroke="currentColor" stroke-width="1.7"/><path d="m3 14 3 2-3 2M7 9l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tool-label">Release wrecking ball</span>
+            <kbd>W</kbd>
+          </button>
+          <button id="btn-shake" class="power-btn" type="button" aria-keyshortcuts="H" title="Shake the workshop (H)">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 7h8v10H8V7ZM3 6 1 10l2 4-2 4M21 6l2 4-2 4 2 4M7 21h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tool-label">Shake!</span>
+            <kbd>H</kbd>
+          </button>
+        </div>
+      </aside>
+
+      <section class="stage-wrap" aria-label="Physics workshop stage">
+        <canvas id="stage" tabindex="0" aria-label="Interactive physics sandbox" aria-describedby="hint game-controls">
+          Your browser needs canvas support to display the workshop. Use the toolbar to choose tools and the controls guide to explore the sandbox.
+        </canvas>
+        <div class="stage-heading" aria-hidden="true">
+          <span class="stage-crosshair">+</span>
+          <span class="stage-label">The test floor</span>
+        </div>
+        <div class="stage-meta" aria-hidden="true">Build / Test / Destroy</div>
+        <div id="hint" class="stage-hint">
+          <svg class="hint-mark" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.5v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Pick the Bomb tool, click the tower…</span>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">Tower down! +450</div>
+      </section>
+
+      <aside class="side" aria-label="Workshop field guide and demolition ledger">
+        <section class="panel" aria-labelledby="how-to-play-title">
+          <div class="panel-heading">
+            <span class="panel-number" aria-hidden="true">01</span>
+            <h2 id="how-to-play-title" class="panel-title">How to play</h2>
+          </div>
+          <dl id="game-controls" class="control-list">
+            <div class="control-row">
+              <dt class="control-action">Drag</dt>
+              <dd class="control-description">Move bodies with the Move tool.</dd>
+            </div>
+            <div class="control-row">
+              <dt class="control-action">Click</dt>
+              <dd class="control-description">Place a body with a spawn tool.</dd>
+            </div>
+            <div class="control-row">
+              <dt class="control-action">Plank + drag</dt>
+              <dd class="control-description">Draw a plank to the size you need.</dd>
+            </div>
+            <div class="control-row">
+              <dt class="control-action"><kbd>B</kbd></dt>
+              <dd class="control-description">Select the Bomb tool.</dd>
+            </div>
+            <div class="control-row">
+              <dt class="control-action"><kbd>Space</kbd></dt>
+              <dd class="control-description">Pause / resume the simulation.</dd>
+            </div>
+            <div class="control-row"><dt class="control-action"><kbd>S</kbd></dt><dd class="control-description">Toggle slow motion (35% speed).</dd></div>
+            <div class="control-row">
+              <dt class="control-action"><kbd>G</kbd></dt>
+              <dd class="control-description">Cycle through gravity modes.</dd>
+            </div>
+            <div class="control-row">
+              <dt class="control-action">Scroll</dt>
+              <dd class="control-description">Zoom in for the details.</dd>
+            </div>
+            <div class="control-row">
+              <dt class="control-action">Right-drag</dt>
+              <dd class="control-description">Pan around the workshop.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="ledger-title">
+          <div class="panel-heading">
+            <span class="panel-number" aria-hidden="true">02</span>
+            <h2 id="ledger-title" class="panel-title">Demolition ledger</h2>
+          </div>
+          <ul id="ledger" class="ledger" aria-live="polite" aria-relevant="additions" aria-label="Demolition events and points">
+            <li class="ledger-empty">Workshop ready. Build something worth wrecking.</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="notes-title">
+          <div class="panel-heading">
+            <span class="panel-number" aria-hidden="true">03</span>
+            <h2 id="notes-title" class="panel-title">Workshop notes</h2>
+          </div>
+          <div class="notes">
+            <p>A good structure tells you where it’s strong. A great collapse tells you everything else.</p>
+            <p>Stack the crates. Span the gap. Give the little two-wheeled cart a run-up, then let gravity have the final word.</p>
+            <p>Try a gentler moon. Turn the world upside down. Every experiment deserves a spectacular ending.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footbar">
+      <span class="footer-mark" aria-hidden="true"></span>
+      <p>Fallworks — every body simulated: gravity, friction, restitution, stacking and blast impulses. Nothing leaves the browser.</p>
+    </footer>
+  </div>
+  <script>
+    // Local files use the same self-contained script without module-fetch CORS.
+    {
+      const engine = document.createElement('script');
+      engine.src = 'engine.js';
+      if (location.protocol !== 'file:') engine.type = 'module';
+      document.body.append(engine);
+    }
+  </script>
+</body>
+</html>

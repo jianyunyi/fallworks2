@@ -1,0 +1,34 @@
+[
+  {
+    "file": "1-collapse.jpg",
+    "path": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "file": "2-bridge.jpg",
+    "path": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "file": "3-ramp.jpg",
+    "path": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "file": "4-dominoes.jpg",
+    "path": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  }
+]
